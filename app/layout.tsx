@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import FloatingNav from '@/components/Navbar';
+import { RecordProvider } from "@/store/useRecordStore";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +29,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <RecordProvider>
+          <main className="mx-auto pb-32">
+            {children}
+          </main>
+          {/* 这里的导航栏“+”号直接跳转到新页面 */}
+          <FloatingNav />
+        </RecordProvider>
       </body>
     </html>
   );
